@@ -582,3 +582,17 @@
   end: 2027-08-06
   sub: AI
   note: full paper submission
+
+- title: SAIS
+  year: 2027
+  id: sais2027
+  full_name: USENIX Conference on Secure Agentic-AI Systems
+  link: https://www.usenix.org/conference/sais27
+  deadline: '2027-02-04 23:59:59'
+  timezone: UTC-12
+  place: Santa Clara, CA, USA
+  date: 7-8, June, 2027
+  start: 2027-06-07
+  end: 2027-06-08
+  sub: SEC
+  note:
