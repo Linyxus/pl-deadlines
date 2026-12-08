@@ -596,3 +596,45 @@
   end: 2027-06-08
   sub: SEC
   note:
+
+- title: ECOOP
+  year: 2027
+  id: ecoop2027-r1
+  full_name: European Conference on Object-Oriented Programming
+  link: https://2027.ecoop.org/
+  deadline: '2026-11-19 23:59:59'
+  timezone: UTC-12
+  place: Turin, Italy
+  date: 28 June - 2 July, 2027
+  start: 2027-06-28
+  end: 2027-07-02
+  sub: PL
+  note: Round 1
+
+- title: ECOOP
+  year: 2027
+  id: ecoop2027-r2
+  full_name: European Conference on Object-Oriented Programming
+  link: https://2027.ecoop.org/
+  deadline: '2027-02-11 23:59:59'
+  timezone: UTC-12
+  place: Turin, Italy
+  date: 28 June - 2 July, 2027
+  start: 2027-06-28
+  end: 2027-07-02
+  sub: PL
+  note: Round 2
+
+- title: ICFP
+  year: 2027
+  id: icfp2027
+  full_name: ACM SIGPLAN International Conference on Functional Programming
+  link: https://icfp27.sigplan.org/
+  deadline: '2027-02-25 23:59:59'
+  timezone: UTC-12
+  place: Nijmegen, The Netherlands
+  date: 26 September - 1 October, 2027
+  start: 2027-09-26
+  end: 2027-10-01
+  sub: PL
+  note:
