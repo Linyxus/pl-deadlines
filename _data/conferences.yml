@@ -529,6 +529,20 @@
   sub: PL
   note: Round 1
 
+- title: VIMPL
+  year: 2027
+  id: vimpl2027
+  full_name: Workshop on Value Independence in Modern Programming Languages
+  link: https://2027.programmingconference.org/home/vimpl-2027
+  deadline: '2026-12-14 23:59:59'
+  timezone: UTC-12
+  place: Kyoto, Japan
+  date: 15-19, March, 2027
+  start: 2027-03-15
+  end: 2027-03-19
+  sub: PL
+  note: workshop at ‹Programming› 2027
+
 - title: OOPSLA
   year: 2027
   id: oopsla2027-r2
