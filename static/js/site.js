@@ -289,6 +289,17 @@
       var room = k === 0 || info[k - 1].x + 9 + info[k - 1].w + GAP < o.x - 9 - o.w || info[k - 1].level !== o.level;
       if (o.x + 9 + o.w > W + 44 && room) o.s.classList.add('l');
     });
+    // A deadline close to today would cross the "Today" label above the axis, so
+    // move that label below the axis and hide any month label it would cover.
+    var today = $('.today', axis), tEnd = -8 + $('span', today).offsetWidth + GAP;
+    var clash = info.some(function (o) {
+      return o.x - 7 < tEnd || (o.level === 0 && o.s.classList.contains('l') && o.x - 9 - o.w < tEnd);
+    });
+    today.classList.toggle('below', clash);
+    $$('.tick', axis).forEach(function (t) {
+      var s = $('span', t);
+      if (s) s.style.visibility = clash && parseFloat(t.style.left) / 100 * W - s.offsetWidth / 2 < tEnd ? 'hidden' : '';
+    });
     box.style.setProperty('--pt', (top + 38) + 'px');
   }
 
