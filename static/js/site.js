@@ -260,40 +260,54 @@
       }).join('');
     layoutTimeline();
   }
-  // Labels that would run into the next marker are stacked: within a cluster the
-  // earliest sits highest, so no stem ever crosses a label.
+  // A label sits to the right of its stem, one row above every later marker it
+  // would reach, so no stem ever crosses a label however many deadlines crowd
+  // together. A label that would leave the panel goes to the left of its stem
+  // instead and stacks the other way round, above every earlier marker it
+  // reaches. Two labels that would each have to clear the other's stem both go
+  // left.
   function layoutTimeline() {
     var box = $('#tl'), axis = $('#axis');
     if (!axis || box.hidden) return;
-    var W = axis.offsetWidth, mks = $$('.mk', axis), GAP = 10, MAX = 6;
-    var info = mks.map(function (m) {
-      var s = $('span', m);
-      s.classList.remove('l');
-      return { m: m, s: s, x: parseFloat(m.style.left) / 100 * W, w: s.offsetWidth };
+    var W = axis.offsetWidth, mks = $$('.mk', axis), GAP = 10;
+    // from / to: where the label would end if it went left / right of the stem.
+    var info = mks.map(function (m, k) {
+      var s = $('span', m), x = parseFloat(m.style.left) / 100 * W, w = s.offsetWidth;
+      return { m: m, s: s, k: k, x: x, from: x - 9 - w, to: x + 9 + w };
     });
-    var top = 0, i = info.length - 1;
-    while (i >= 0) {
-      var level = 0;
-      info[i].level = 0;
-      while (i > 0 && info[i - 1].x + 9 + info[i - 1].w + GAP > info[i].x) {
-        i--; level++;
-        info[i].level = level % MAX;
+    var flipped = [], stuck = false, top = 0;
+    info.slice().reverse().forEach(function (o) {
+      o.left = o.to > W + 44 || flipped.some(function (e) { return e.x < o.to + GAP && e.from - GAP < o.x; });
+      if (o.left) flipped.push(o);
+      if (o.left && o.from < -24) stuck = true;
+    });
+    // When such a run of labels reaches back to the start of the axis there is no
+    // room to turn it round, so they all stay on the right.
+    if (stuck) info.forEach(function (o) { o.left = false; });
+    function level(o) {
+      if (o.level === undefined) {
+        o.level = 0; // placeholder, so the rules below can never recurse forever
+        o.level = info.reduce(function (n, e) {
+          var below = o.left
+            // an earlier stem under the label, or an earlier label ending inside it
+            ? e.k < o.k && (e.x > o.from - GAP || (!e.left && e.to + GAP > o.from && e.to + GAP <= o.x))
+            : e.k > o.k && e.x < o.to + GAP;
+          return below ? Math.max(n, level(e) + 1) : n;
+        }, 0);
       }
-      i--;
+      return o.level;
     }
-    info.forEach(function (o, k) {
-      var h = 34 + 28 * o.level;
+    info.forEach(function (o) {
+      var h = 34 + 28 * level(o);
       o.m.style.setProperty('--h', h + 'px');
+      o.s.classList.toggle('l', o.left);
       top = Math.max(top, h);
-      // Flip the label to the left of its stem when it would leave the panel.
-      var room = k === 0 || info[k - 1].x + 9 + info[k - 1].w + GAP < o.x - 9 - o.w || info[k - 1].level !== o.level;
-      if (o.x + 9 + o.w > W + 44 && room) o.s.classList.add('l');
     });
     // A deadline close to today would cross the "Today" label above the axis, so
     // move that label below the axis and hide any month label it would cover.
     var today = $('.today', axis), tEnd = -8 + $('span', today).offsetWidth + GAP;
     var clash = info.some(function (o) {
-      return o.x - 7 < tEnd || (o.level === 0 && o.s.classList.contains('l') && o.x - 9 - o.w < tEnd);
+      return o.x - 7 < tEnd || (o.level === 0 && o.left && o.from < tEnd);
     });
     today.classList.toggle('below', clash);
     $$('.tick', axis).forEach(function (t) {
