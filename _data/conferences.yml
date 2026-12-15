@@ -652,3 +652,31 @@
   end: 2027-10-01
   sub: PL
   note:
+
+- title: LICS
+  year: 2027
+  id: lics2027-abstract
+  full_name: Annual Symposium on Logic in Computer Science
+  link: https://lics.siglog.org/lics27/
+  deadline: '2027-01-14 23:59:59'
+  timezone: UTC-12
+  place: Montreal, Canada
+  date: 21-24, June, 2027
+  start: 2027-06-21
+  end: 2027-06-24
+  sub: PL
+  note: abstract submission
+
+- title: LICS
+  year: 2027
+  id: lics2027
+  full_name: Annual Symposium on Logic in Computer Science
+  link: https://lics.siglog.org/lics27/
+  deadline: '2027-01-21 23:59:59'
+  timezone: UTC-12
+  place: Montreal, Canada
+  date: 21-24, June, 2027
+  start: 2027-06-21
+  end: 2027-06-24
+  sub: PL
+  note: full paper submission
